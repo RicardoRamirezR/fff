@@ -2707,7 +2707,7 @@ function M.send_to_quickfix()
     -- selected_files is keyed by relative_path; filtered_items carries relative_path too.
     if next(M.state.selected_files) then
       for relative_path, _ in pairs(M.state.selected_files) do
-        table.insert(paths, canonicalize_fff_path(relative_path))
+        table.insert(paths, utils.canonicalize_picker_path(relative_path))
       end
     else
       for _, item in ipairs(M.state.filtered_items) do

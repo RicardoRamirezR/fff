@@ -44,6 +44,7 @@ describe('programmatic search APIs', function()
 
         local hit = find_result_by_name(result.items, 'programmatic_search_spec.lua')
         assert.is_not_nil(hit, 'this spec file should appear in its own search results')
+        ---@cast hit -nil
         assert.are.equal('file', hit.type)
         assert.is_string(hit.relative_path)
         assert.is_true(
